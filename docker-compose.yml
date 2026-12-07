@@ -21,6 +21,7 @@ services:
       args:
         OS_PATCH_WEEK: ${OS_PATCH_WEEK:-unset}
         NODE_BASE: basewarden-node-22:basewarden
+        GHIDRA_BASE: basewarden-ghidra:basewarden
     init: true
     command:
       - mcp
