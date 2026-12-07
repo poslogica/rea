@@ -37,17 +37,18 @@ services:
       NODE_ENV: production
     volumes:
       - ${REA_DATA_DIR:-../artex/data}:/app/data:ro
-      - rea-home:/home/node
+      - rea-home:/home/ghidra
     read_only: true
     tmpfs:
-      - /tmp:rw,noexec,nosuid,size=512m
+      - /tmp:rw,noexec,nosuid,size=1g
     cap_drop:
       - ALL
     security_opt:
       - "no-new-privileges:true"
-    pids_limit: 512
-    mem_limit: 4g
-    cpus: 2.0
+    # Ghidra's JVM and analysis need more than the plain REA runtime.
+    pids_limit: 1024
+    mem_limit: 8g
+    cpus: 4.0
     networks:
       - rea-mcp
     healthcheck:

@@ -9,10 +9,12 @@
     }
   },
   "uses": {
-    "node-22": {}
+    "node-22": {},
+    "ghidra": {}
   },
   "baseArgs": {
-    "NODE_BASE": "basewarden-node-22:basewarden"
+    "NODE_BASE": "basewarden-node-22:basewarden",
+    "GHIDRA_BASE": "basewarden-ghidra:basewarden"
   },
   "images": [
     {
@@ -21,13 +23,21 @@
       "Tag": "rea:basewarden",
       "Context": ".",
       "Services": {
-        "compose": ["rea"]
+        "compose": [
+          "rea"
+        ]
       }
     }
   ],
   "scan": {
-    "scanners": ["trivy", "grype"],
-    "failOn": ["Critical", "High"],
+    "scanners": [
+      "trivy",
+      "grype"
+    ],
+    "failOn": [
+      "Critical",
+      "High"
+    ],
     "reportDir": "security/reports"
   }
 }
