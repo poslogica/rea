@@ -1,0 +1,22 @@
+# Build context for the basewarden image: keep the development-only trees out
+# of `docker build` and the npm pack step. The packed package's own `files`
+# list decides what the runtime carries.
+.git
+.github
+.husky
+node_modules
+dist
+skills
+.turbo
+.cache
+.vitest
+.vitest-reports
+coverage
+htmlcov
+docs
+website
+tests
+examples
+security
+*.log
+.DS_Store

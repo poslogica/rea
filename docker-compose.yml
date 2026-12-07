@@ -1,0 +1,41 @@
+services:
+  rea:
+    image: rea:basewarden
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        OS_PATCH_WEEK: ${OS_PATCH_WEEK:-unset}
+        NODE_BASE: basewarden-node-22:basewarden
+    init: true
+    command:
+      - mcp
+      - --http
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8765"
+      - --allowed-hosts
+      - 127.0.0.1,localhost,rea
+    ports:
+      - "8765:8765"
+    environment:
+      NODE_ENV: production
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - |
+          const net = require("node:net");
+          const socket = net.connect(8765, "127.0.0.1", () => {
+            socket.end();
+            process.exit(0);
+          });
+          socket.on("error", () => process.exit(1));
+          setTimeout(() => process.exit(1), 4000);
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped

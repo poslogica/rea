@@ -1,0 +1,33 @@
+{
+  "project": "rea",
+  "github": "poslogica/rea",
+  "forkRoot": "..",
+  "targets": {
+    "compose": {
+      "file": "docker-compose.yml",
+      "project": "rea"
+    }
+  },
+  "uses": {
+    "node-22": {}
+  },
+  "baseArgs": {
+    "NODE_BASE": "basewarden-node-22:basewarden"
+  },
+  "images": [
+    {
+      "Name": "rea",
+      "Dockerfile": "Dockerfile",
+      "Tag": "rea:basewarden",
+      "Context": ".",
+      "Services": {
+        "compose": ["rea"]
+      }
+    }
+  ],
+  "scan": {
+    "scanners": ["trivy", "grype"],
+    "failOn": ["Critical", "High"],
+    "reportDir": "security/reports"
+  }
+}
