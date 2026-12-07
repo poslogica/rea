@@ -1,0 +1,44 @@
+[
+  {
+    "cve": "CVE-2026-75595",
+    "image": "rea:*",
+    "package": "io.netty:netty-handler",
+    "reason": "Bundled Gradle dependency of the Ghidra 12.3 installation this REA runtime is based on (basewarden-ghidra). The fix is a Netty bump in Ghidra's build, not anything REA pins, and REA runs no network service with Netty: analysis is local and ephemeral. Accepted for 90 days pending a Ghidra release with the bump; re-review then.",
+    "expires": "2027-03-06"
+  },
+  {
+    "cve": "CVE-2026-44249",
+    "image": "rea:*",
+    "package": "io.netty:netty-handler",
+    "reason": "Bundled Gradle dependency of the Ghidra 12.3 installation this REA runtime is based on (basewarden-ghidra). The fix is a Netty bump in Ghidra's build, not anything REA pins, and REA runs no network service with Netty: analysis is local and ephemeral. Accepted for 90 days pending a Ghidra release with the bump; re-review then.",
+    "expires": "2027-03-06"
+  },
+  {
+    "cve": "CVE-2026-45416",
+    "image": "rea:*",
+    "package": "io.netty:netty-handler",
+    "reason": "Bundled Gradle dependency of the Ghidra 12.3 installation this REA runtime is based on (basewarden-ghidra). The fix is a Netty bump in Ghidra's build, not anything REA pins, and REA runs no network service with Netty: analysis is local and ephemeral. Accepted for 90 days pending a Ghidra release with the bump; re-review then.",
+    "expires": "2027-03-06"
+  },
+  {
+    "cve": "CVE-2026-50010",
+    "image": "rea:*",
+    "package": "io.netty:netty-handler",
+    "reason": "Bundled Gradle dependency of the Ghidra 12.3 installation this REA runtime is based on (basewarden-ghidra). The fix is a Netty bump in Ghidra's build, not anything REA pins, and REA runs no network service with Netty: analysis is local and ephemeral. Accepted for 90 days pending a Ghidra release with the bump; re-review then.",
+    "expires": "2027-03-06"
+  },
+  {
+    "cve": "CVE-2026-102554",
+    "image": "rea:*",
+    "package": "com.google.guava:guava",
+    "reason": "Bundled Gradle dependency of the Ghidra 12.3 installation this REA runtime is based on (basewarden-ghidra). The fix is a Guava bump in Ghidra's build, not anything REA pins, and the affected utility is not exposed as a network service. Accepted for 90 days pending a Ghidra release with the bump; re-review then.",
+    "expires": "2027-03-06"
+  },
+  {
+    "cve": "CVE-2025-47273",
+    "image": "rea:*",
+    "package": "setuptools",
+    "reason": "Vendored in the PyGhidra virtualenv of the basewarden-ghidra base image, not in REA. The fix is a setuptools bump in Ghidra's/PyGhidra's build; REA's runtime does not install packages with it. Accepted for 90 days pending that bump; re-review then.",
+    "expires": "2027-03-06"
+  }
+]
