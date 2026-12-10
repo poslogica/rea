@@ -83,3 +83,6 @@ website/.i18n-*/
 .impeccable/
 PRODUCT.md
 DESIGN.md
+
+# basewarden scan reports (generated, one run per file)
+security/reports/

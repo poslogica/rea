@@ -1,0 +1,79 @@
+# REA's own compose project: the runtime and MCP server, on the shared
+# external network ARTEX joins to call it over MCP.
+#
+#   docker network create rea-mcp        # once, shared with ARTEX
+#   REA_DATA_DIR=/path/to/artex/data \
+#     docker compose -p rea up -d
+#
+# REA_DATA_DIR is the ARTEX data directory mounted read-only at /app/data, so
+# the paths the agent saves under /workspace are /app/data/tasks/<task>/ in
+# REA. It defaults to the sibling ARTEX checkout (../artex/data).
+#
+# There is no host port: an MCP endpoint with no authentication is reachable
+# only from the shared network.
+
+services:
+  rea:
+    image: rea:basewarden
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        OS_PATCH_WEEK: ${OS_PATCH_WEEK:-unset}
+        NODE_BASE: basewarden-node-22:basewarden
+        GHIDRA_BASE: basewarden-ghidra:basewarden
+    init: true
+    command:
+      - mcp
+      - --http
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8765"
+      - --allowed-hosts
+      - 127.0.0.1,localhost,rea
+    expose:
+      - "8765"
+    environment:
+      NODE_ENV: production
+    volumes:
+      - ${REA_DATA_DIR:-../artex/data}:/app/data:ro
+      - rea-home:/home/ghidra
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=1g
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    # Ghidra's JVM and analysis need more than the plain REA runtime.
+    pids_limit: 1024
+    mem_limit: 8g
+    cpus: 4.0
+    networks:
+      - rea-mcp
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - |
+          const net = require("node:net");
+          const socket = net.connect(8765, "127.0.0.1", () => {
+            socket.end();
+            process.exit(0);
+          });
+          socket.on("error", () => process.exit(1));
+          setTimeout(() => process.exit(1), 4000);
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+networks:
+  rea-mcp:
+    external: true
+
+volumes:
+  rea-home:
