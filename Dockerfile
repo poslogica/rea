@@ -52,6 +52,14 @@ FROM ${GHIDRA_BASE} AS runtime
 # paths, so run them as root and drop back at the end.
 USER root
 
+# REA's native providers launch their engine as a child process and inspect its
+# ownership with ps before doing so. The ghidra base is Debian slim with no
+# procps, so without it open_binary(provider_id: "ghidra") fails with "spawn ps
+# ENOENT" and the provider never becomes usable.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends procps \
+  && rm -rf /var/lib/apt/lists/*
+
 ARG OS_PATCH_WEEK=unknown
 
 LABEL org.opencontainers.image.title="rea-agents" \
