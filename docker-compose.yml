@@ -9,8 +9,10 @@
 # the paths the agent saves under /workspace are /app/data/tasks/<task>/ in
 # REA. It defaults to the sibling ARTEX checkout (../artex/data).
 #
-# There is no host port: an MCP endpoint with no authentication is reachable
-# only from the shared network.
+# The MCP endpoint has no authentication of its own, so it must never be
+# reachable from the LAN. It stays on the shared network, plus a loopback-only
+# host port so a host-side MCP client (DSH) can attach to the same process the
+# ARTEX panel talks to. 127.0.0.1 only: no interface, no LAN.
 
 services:
   rea:
@@ -34,6 +36,8 @@ services:
       - 127.0.0.1,localhost,rea
     expose:
       - "8765"
+    ports:
+      - "127.0.0.1:8765:8765"
     environment:
       NODE_ENV: production
     volumes:
